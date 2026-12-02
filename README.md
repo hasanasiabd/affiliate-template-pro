@@ -1,4 +1,4 @@
-<div align="center">
+
    
 # DevGear Reviews — Affiliate Template Pro
 
