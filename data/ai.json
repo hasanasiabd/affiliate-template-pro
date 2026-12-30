@@ -3,7 +3,7 @@
   "agentName": "Gear Concierge",
   "welcome": "Hi — tell me your budget and what hurts, and I will point you to the right gear.",
   "provider": "openrouter",
-  "model": "openrouter/free",
+  "model": "google/gemma-4-31b-it:free",
   "baseUrl": "",
   "quickPrompts": [
     "A mouse for wrist pain under $100",
