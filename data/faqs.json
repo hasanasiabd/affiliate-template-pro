@@ -1,11 +1,6 @@
 {
   "faqs": [
     {
-      "id": "faq-my9lc9ph-pn1p4",
-      "q": "Sync test question — please ignore",
-      "a": "This temporary FAQ verifies GitHub sync and will be removed."
-    },
-    {
       "id": "f1",
       "q": "How do you choose products to review?",
       "a": "Demo answer: replace with your real selection and testing process."
