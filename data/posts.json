@@ -1,0 +1,97 @@
+{
+  "posts": [
+    {
+      "id": "post-1",
+      "slug": "desk-setup-that-does-not-hurt",
+      "title": "How to set up a desk that does not hurt by Friday",
+      "excerpt": "A demo guide showing the article layout: key takeaways first, clear sections, and the gear mentioned collected at the end.",
+      "category": "Buying guide",
+      "readTime": "6 min read",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-20",
+      "keyTakeaways": [
+        "Start with the problem you feel every day, not the most expensive item.",
+        "Comfort upgrades beat specification upgrades for most desks.",
+        "Replace this demo text with your own tested advice."
+      ],
+      "sections": [
+        {
+          "heading": "Start with posture, then products",
+          "content": "Demo section. Explain the order you recommend and why, in plain language a first-time buyer can follow.",
+          "recommendedProductSlug": "aurora-ergo-mouse-pro"
+        },
+        {
+          "heading": "What to buy first",
+          "content": "Demo section. Give a short priority list for two budgets so readers can stop reading and still decide well."
+        },
+        {
+          "heading": "What to skip",
+          "content": "Demo section. Naming what not to buy builds more trust than another recommendation."
+        }
+      ],
+      "hue": 168
+    },
+    {
+      "id": "post-2",
+      "slug": "what-to-upgrade-first",
+      "title": "Mouse, keyboard or monitor light: what to upgrade first",
+      "excerpt": "A demo guide showing the article layout: key takeaways first, clear sections, and the gear mentioned collected at the end.",
+      "category": "Buying guide",
+      "readTime": "6 min read",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-20",
+      "keyTakeaways": [
+        "Start with the problem you feel every day, not the most expensive item.",
+        "Comfort upgrades beat specification upgrades for most desks.",
+        "Replace this demo text with your own tested advice."
+      ],
+      "sections": [
+        {
+          "heading": "Start with posture, then products",
+          "content": "Demo section. Explain the order you recommend and why, in plain language a first-time buyer can follow.",
+          "recommendedProductSlug": "halobar-monitor-light"
+        },
+        {
+          "heading": "What to buy first",
+          "content": "Demo section. Give a short priority list for two budgets so readers can stop reading and still decide well."
+        },
+        {
+          "heading": "What to skip",
+          "content": "Demo section. Naming what not to buy builds more trust than another recommendation."
+        }
+      ],
+      "hue": 36
+    },
+    {
+      "id": "post-3",
+      "slug": "calm-home-office-audio",
+      "title": "A calm home-office audio setup on a budget",
+      "excerpt": "A demo guide showing the article layout: key takeaways first, clear sections, and the gear mentioned collected at the end.",
+      "category": "Guide",
+      "readTime": "6 min read",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-20",
+      "keyTakeaways": [
+        "Start with the problem you feel every day, not the most expensive item.",
+        "Comfort upgrades beat specification upgrades for most desks.",
+        "Replace this demo text with your own tested advice."
+      ],
+      "sections": [
+        {
+          "heading": "Start with posture, then products",
+          "content": "Demo section. Explain the order you recommend and why, in plain language a first-time buyer can follow.",
+          "recommendedProductSlug": "quietroom-headset-one"
+        },
+        {
+          "heading": "What to buy first",
+          "content": "Demo section. Give a short priority list for two budgets so readers can stop reading and still decide well."
+        },
+        {
+          "heading": "What to skip",
+          "content": "Demo section. Naming what not to buy builds more trust than another recommendation."
+        }
+      ],
+      "hue": 260
+    }
+  ]
+}

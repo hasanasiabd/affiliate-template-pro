@@ -1,0 +1,26 @@
+{
+  "siteName": "DevGear Reviews",
+  "logoText": "DevGear",
+  "tagline": "Desk gear, reviewed plainly",
+  "description": "Honest, hands-on reviews of ergonomic desk gear for people who work at a computer all day.",
+  "siteUrl": "http://localhost:3000",
+  "niche": "Ergonomic desk gear",
+  "contactEmail": "",
+  "disclosure": "Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you.",
+  "brandColor": "#14c8b9",
+  "author": {
+    "name": "Your Name",
+    "role": "Editor",
+    "bio": "Replace this with your own short author bio and testing experience."
+  },
+  "amazonTags": {
+    "amazon.com": "",
+    "amazon.co.uk": "",
+    "amazon.ca": "",
+    "amazon.de": ""
+  },
+  "defaultMarketplace": "amazon.com",
+  "setupComplete": false,
+  "customCss": "",
+  "customJs": ""
+}

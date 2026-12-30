@@ -1,0 +1,19 @@
+{
+  "faqs": [
+    {
+      "id": "f1",
+      "q": "How do you choose products to review?",
+      "a": "Demo answer: replace with your real selection and testing process."
+    },
+    {
+      "id": "f2",
+      "q": "Do affiliate links cost me more?",
+      "a": "No. The price is the same; the site may earn a commission. See the affiliate disclosure."
+    },
+    {
+      "id": "f3",
+      "q": "Are prices up to date?",
+      "a": "Prices change. Each review shows when its price was last checked; confirm on the retailer page."
+    }
+  ]
+}

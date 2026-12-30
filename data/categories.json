@@ -1,0 +1,39 @@
+{
+  "categories": [
+    {
+      "id": "mouse",
+      "slug": "mouse",
+      "name": "Ergonomic Mice",
+      "description": "Mice shaped for long coding days, not gaming desks.",
+      "icon": "mouse"
+    },
+    {
+      "id": "keyboard",
+      "slug": "keyboard",
+      "name": "Keyboards",
+      "description": "Boards that stay comfortable through a full work week.",
+      "icon": "keyboard"
+    },
+    {
+      "id": "monitor",
+      "slug": "monitor",
+      "name": "Monitor Gear",
+      "description": "Light, arms and screens that reduce eye strain.",
+      "icon": "monitor"
+    },
+    {
+      "id": "desk",
+      "slug": "desk",
+      "name": "Desk Accessories",
+      "description": "Small upgrades that make a desk easier to live with.",
+      "icon": "desk"
+    },
+    {
+      "id": "audio",
+      "slug": "audio",
+      "name": "Audio",
+      "description": "Headsets and speakers for calls, focus and music.",
+      "icon": "audio"
+    }
+  ]
+}

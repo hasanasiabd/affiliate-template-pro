@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "agentName": "Gear Concierge",
+  "welcome": "Hi — tell me your budget and what hurts, and I will point you to the right gear.",
+  "provider": "openrouter",
+  "model": "openrouter/free",
+  "baseUrl": "",
+  "quickPrompts": [
+    "A mouse for wrist pain under $100",
+    "Quiet keyboard for a shared room",
+    "Best first desk upgrade?"
+  ],
+  "maxPerMinute": 8,
+  "maxInput": 600,
+  "rules": "Recommend catalog products first. Be honest about downsides."
+}
