@@ -35,8 +35,20 @@ export async function getSession(): Promise<Session | null> {
 export async function verifyLogin(username: string, password: string): Promise<{username:string;role:Role}|null> {
   const ownerUser = process.env.ADMIN_USERNAME || "";
   const ownerPass = process.env.ADMIN_PASSWORD || "";
-  if (ownerUser && ownerPass.length >= 8 && safeEqual(username, ownerUser) && safeEqual(password, ownerPass)) {
-    return { username: ownerUser, role: "owner" };
+  if (ownerUser && safeEqual(username, ownerUser)) {
+    /* Once the owner changes the password in Security & users, the stored
+       hash wins and the .env password no longer works. Until then the
+       first password comes from ADMIN_PASSWORD in .env. */
+    let storedHash = "";
+    try {
+      const sec = await readData<{ ownerPasswordHash?: string }>("security.json");
+      if (typeof sec.ownerPasswordHash === "string") storedHash = sec.ownerPasswordHash;
+    } catch { /* fall back to .env */ }
+    if (storedHash) {
+      if (verifyPassword(password, storedHash)) return { username: ownerUser, role: "owner" };
+    } else if (ownerPass.length >= 8 && safeEqual(password, ownerPass)) {
+      return { username: ownerUser, role: "owner" };
+    }
   }
   try {
     const f = await readData<{users: AdminUser[]}>("users.json");

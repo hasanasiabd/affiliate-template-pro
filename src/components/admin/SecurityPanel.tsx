@@ -6,7 +6,8 @@ import { api } from "./api";
 import { Field, Text, StatusLine, useSaver } from "./ui";
 type User = { id?: string; username: string; role: Role; createdAt?: string };
 export default function SecurityPanel() {
-  const totp = useSaver(); const usersSave = useSaver();
+  const totp = useSaver(); const usersSave = useSaver(); const pwSave = useSaver();
+  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
   const [qr, setQr] = useState(""); const [secret, setSecret] = useState(""); const [code, setCode] = useState("");
   const [recovery, setRecovery] = useState<string[]>([]); const [users, setUsers] = useState<User[]>([]); const [usersErr, setUsersErr] = useState("");
   const [nu, setNu] = useState({ username: "", password: "", role: "viewer" as Role });
@@ -17,6 +18,23 @@ export default function SecurityPanel() {
   }
   useEffect(() => { void (async () => { await loadUsers(); })(); }, []);
   return <div className="space-y-4">
+    <section className="card p-5"><h2 className="font-semibold text-lg mb-1">Admin password</h2>
+      <p className="muted text-sm mb-4">Your first password comes from the server configuration (.env). Change it here any time — after the first change, only the new password works and you never need to edit .env again.</p>
+      <div className="grid sm:grid-cols-3 gap-4">
+        <Field label="Current password"><Text type="password" value={pw.current} onChange={(v) => setPw({ ...pw, current: v })} autoComplete="current-password" /></Field>
+        <Field label="New password"><Text type="password" value={pw.next} onChange={(v) => setPw({ ...pw, next: v })} autoComplete="new-password" /></Field>
+        <Field label="Confirm new password"><Text type="password" value={pw.confirm} onChange={(v) => setPw({ ...pw, confirm: v })} autoComplete="new-password" /></Field>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" className="btn" disabled={!pw.current || pw.next.length < 10 || pw.next !== pw.confirm || pwSave.status.kind === "saving"} onClick={async () => {
+          const r = await pwSave.run(() => api("/api/admin/password", { method: "POST", body: JSON.stringify({ currentPassword: pw.current, newPassword: pw.next }) }), "Password changed. Use the new password next time you sign in.");
+          if (r.ok) setPw({ current: "", next: "", confirm: "" });
+        }}>Change password</button>
+        {pw.next.length > 0 && pw.next.length < 10 && <span className="muted text-sm">New password needs at least 10 characters.</span>}
+        {pw.confirm.length > 0 && pw.next !== pw.confirm && <span className="muted text-sm">New passwords do not match.</span>}
+        <StatusLine status={pwSave.status} /></div>
+    </section>
+
     <section className="card p-5"><h2 className="font-semibold text-lg mb-1">Two-factor authentication (2FA)</h2>
       <p className="muted text-sm mb-4">Optional, free, works with any authenticator app (Google Authenticator, Authy, 1Password…). First login is password-only; once enabled you will also enter a 6-digit code.</p>
       <div className="flex flex-wrap gap-2">

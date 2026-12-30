@@ -44,6 +44,10 @@ export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export interface SecurityFile {
   totp: { enabled?: boolean; enabledAt?: string };
   recoveryHashes: string[];
+  /* scrypt hash of the owner password once changed in the admin panel.
+     Absent = owner password still comes from ADMIN_PASSWORD in .env. */
+  ownerPasswordHash?: string;
+  ownerPasswordChangedAt?: string;
 }
 
 export async function readSecurity(): Promise<SecurityFile> {
@@ -54,6 +58,8 @@ export async function readSecurity(): Promise<SecurityFile> {
       recoveryHashes: Array.isArray(f.recoveryHashes)
         ? f.recoveryHashes.filter((h): h is string => typeof h === "string")
         : [],
+      ownerPasswordHash: typeof f.ownerPasswordHash === "string" ? f.ownerPasswordHash : undefined,
+      ownerPasswordChangedAt: typeof f.ownerPasswordChangedAt === "string" ? f.ownerPasswordChangedAt : undefined,
     };
   } catch {
     return { totp: {}, recoveryHashes: [] };
