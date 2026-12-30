@@ -20,7 +20,7 @@
     "amazon.de": ""
   },
   "defaultMarketplace": "amazon.com",
-  "setupComplete": false,
+  "setupComplete": true,
   "customCss": "",
   "customJs": ""
 }
