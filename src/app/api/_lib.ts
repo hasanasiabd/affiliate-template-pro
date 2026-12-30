@@ -48,6 +48,8 @@ export interface SecurityFile {
      Absent = owner password still comes from ADMIN_PASSWORD in .env. */
   ownerPasswordHash?: string;
   ownerPasswordChangedAt?: string;
+  /* Owner username once changed in the admin panel. Absent = ADMIN_USERNAME. */
+  ownerUsername?: string;
 }
 
 export async function readSecurity(): Promise<SecurityFile> {
@@ -60,6 +62,7 @@ export async function readSecurity(): Promise<SecurityFile> {
         : [],
       ownerPasswordHash: typeof f.ownerPasswordHash === "string" ? f.ownerPasswordHash : undefined,
       ownerPasswordChangedAt: typeof f.ownerPasswordChangedAt === "string" ? f.ownerPasswordChangedAt : undefined,
+      ownerUsername: typeof f.ownerUsername === "string" ? f.ownerUsername : undefined,
     };
   } catch {
     return { totp: {}, recoveryHashes: [] };

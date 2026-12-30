@@ -33,8 +33,13 @@ export async function getSession(): Promise<Session | null> {
   return parseSessionToken(jar.get(SESSION_COOKIE)?.value);
 }
 export async function verifyLogin(username: string, password: string): Promise<{username:string;role:Role}|null> {
-  const ownerUser = process.env.ADMIN_USERNAME || "";
+  const envOwnerUser = process.env.ADMIN_USERNAME || "";
   const ownerPass = process.env.ADMIN_PASSWORD || "";
+  let ownerUser = envOwnerUser;
+  try {
+    const sec0 = await readData<{ ownerUsername?: string }>("security.json");
+    if (typeof sec0.ownerUsername === "string" && sec0.ownerUsername) ownerUser = sec0.ownerUsername;
+  } catch { /* fall back to .env username */ }
   if (ownerUser && safeEqual(username, ownerUser)) {
     /* Once the owner changes the password in Security & users, the stored
        hash wins and the .env password no longer works. Until then the

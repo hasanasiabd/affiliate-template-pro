@@ -7,7 +7,7 @@ import { Field, Text, StatusLine, useSaver } from "./ui";
 type User = { id?: string; username: string; role: Role; createdAt?: string };
 export default function SecurityPanel() {
   const totp = useSaver(); const usersSave = useSaver(); const pwSave = useSaver();
-  const [pw, setPw] = useState({ current: "", next: "", confirm: "" });
+  const [pw, setPw] = useState({ current: "", next: "", confirm: "" }); const [newUsername, setNewUsername] = useState(""); const unSave = useSaver();
   const [qr, setQr] = useState(""); const [secret, setSecret] = useState(""); const [code, setCode] = useState("");
   const [recovery, setRecovery] = useState<string[]>([]); const [users, setUsers] = useState<User[]>([]); const [usersErr, setUsersErr] = useState("");
   const [nu, setNu] = useState({ username: "", password: "", role: "viewer" as Role });
@@ -18,8 +18,17 @@ export default function SecurityPanel() {
   }
   useEffect(() => { void (async () => { await loadUsers(); })(); }, []);
   return <div className="space-y-4">
-    <section className="card p-5"><h2 className="font-semibold text-lg mb-1">Admin password</h2>
-      <p className="muted text-sm mb-4">Your first password comes from the server configuration (.env). Change it here any time — after the first change, only the new password works and you never need to edit .env again.</p>
+    <section className="card p-5"><h2 className="font-semibold text-lg mb-1">Admin username &amp; password</h2>
+      <p className="muted text-sm mb-4">Your first username and password come from the server configuration (.env). Change them here any time — after a change, only the new username/password works and you never need to edit .env again.</p>
+      <div className="grid sm:grid-cols-[1fr_auto] gap-3 items-end mb-5">
+        <Field label="New username" hint="Uses the Current password below to confirm.">
+          <Text value={newUsername} onChange={setNewUsername} autoComplete="username" placeholder="new-admin-username" /></Field>
+        <button type="button" className="btn" disabled={newUsername.trim().length < 3 || !pw.current || unSave.status.kind === "saving"} onClick={async () => {
+          const r = await unSave.run(() => api("/api/admin/password", { method: "POST", body: JSON.stringify({ action: "change-username", newUsername: newUsername.trim(), currentPassword: pw.current }) }), "Username changed. Use the new username next time you sign in.");
+          if (r.ok) setNewUsername("");
+        }}>Change username</button>
+      </div>
+      <div className="mb-4"><StatusLine status={unSave.status} /></div>
       <div className="grid sm:grid-cols-3 gap-4">
         <Field label="Current password"><Text type="password" value={pw.current} onChange={(v) => setPw({ ...pw, current: v })} autoComplete="current-password" /></Field>
         <Field label="New password"><Text type="password" value={pw.next} onChange={(v) => setPw({ ...pw, next: v })} autoComplete="new-password" /></Field>
